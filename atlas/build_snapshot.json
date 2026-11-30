@@ -1,0 +1,32 @@
+{
+  "plates": 52,
+  "waffles": 15,
+  "geographic": 37,
+  "cells": 100,
+  "poi": 3444,
+  "nearest_matched": {
+    "Pharmacies": 100,
+    "Fountains": 100,
+    "Bus_stops": 100,
+    "Green": 100,
+    "Metro": 100
+  },
+  "poi_extra_records": 49,
+  "candidates": 34,
+  "confirmed": 0,
+  "all_html_asset_links_valid": true,
+  "browser_test_representative_ids": [
+    "05",
+    "30",
+    "30.2",
+    "35",
+    "35.4",
+    "11",
+    "36",
+    "19.2",
+    "12.2"
+  ],
+  "browser_extended_test_completed_at_least": 20,
+  "browser_extended_test_complete": false,
+  "r_execution_tested": false
+}
