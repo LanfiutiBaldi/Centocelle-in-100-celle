@@ -1,7 +1,7 @@
 {
-  "plates": 52,
-  "waffles": 15,
-  "geographic": 37,
+  "plates": 56,
+  "waffles": 16,
+  "geographic": 39,
   "cells": 100,
   "poi": 3444,
   "nearest_matched": {
@@ -28,5 +28,9 @@
   ],
   "browser_extended_test_completed_at_least": 20,
   "browser_extended_test_complete": false,
-  "r_execution_tested": false
+  "r_execution_tested": false,
+  "series": 1,
+  "release": "1.1",
+  "incident_records": 4840,
+  "incident_months": 104
 }
