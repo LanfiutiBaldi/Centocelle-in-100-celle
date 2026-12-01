@@ -31,6 +31,37 @@ function stat(value,label,color=GREEN){const el=document.createElement('div');el
 function legend(entries){for(const [label,color] of entries){let el=document.createElement('span'),s=document.createElement('i');s.className='swatch';s.style.background=color;el.append(s,document.createTextNode(label));$('legend').append(el)}}
 function ramp(low,high,min,maxValue,unit){let e=document.createElement('div');e.className='ramp-group';let label=document.createElement('div');label.textContent=unit;let bar=document.createElement('div');bar.className='ramp';bar.style.background=`linear-gradient(90deg,${low},${high})`;let range=document.createElement('div');range.className='ramp-labels';let l=document.createElement('span'),r=document.createElement('span');l.textContent=n(min,min%1?1:0);r.textContent=n(maxValue,maxValue%1?1:0);range.append(l,r);e.append(label,bar,range);$('legend').append(e)}
 const waffle=row.Map_Mode==='waffle', cells=fc(D.cells), poi=fc(D.poi), mode=row.Map_Mode, variable=row.Variable, col=colors[variable]||GREEN;
+
+// Reading guide: use the same classification as the renderer, not the section.
+function renderReadingGuide(){
+  const header=document.querySelector('.plate > header');
+  if(!header || header.querySelector('.reading-guide'))return;
+  const guide=document.createElement('section');
+  guide.className='reading-guide '+(waffle?'reading-statistical':'reading-geographic');
+  guide.setAttribute('aria-label','Come leggere questa tavola');
+  const head=document.createElement('div'); head.className='reading-guide-head';
+  const symbol=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  symbol.setAttribute('viewBox','0 0 24 24'); symbol.setAttribute('aria-hidden','true');
+  symbol.setAttribute('fill','none'); symbol.setAttribute('stroke','currentColor');
+  symbol.setAttribute('stroke-width','1.7'); symbol.setAttribute('stroke-linejoin','round');
+  symbol.setAttribute('stroke-linecap','round');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',waffle?'M11 3a9 9 0 1 0 10 10H11V3z M14 2v8h8a9 9 0 0 0-8-8z':'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z M9 3v15 M15 6v15');
+  symbol.append(path);
+  const label=document.createElement('strong');
+  label.textContent=waffle?'100 celle statistiche':'100 celle geografiche';
+  head.append(symbol,label);
+  const intro=document.createElement('p');
+  intro.textContent=waffle?'Ogni cella rappresenta circa l’1% del fenomeno osservato. La posizione delle celle non è geografica.':'Ogni cella rappresenta una porzione reale del territorio di Centocelle.';
+  const more=document.createElement('details');
+  const summary=document.createElement('summary'); summary.textContent='Come leggere questa tavola';
+  const explanation=document.createElement('p');
+  explanation.textContent=waffle?'Come in un grafico a torta, i colori rappresentano le quote delle categorie sul totale di riferimento. La forma del quartiere è solo un supporto visivo: la disposizione dei colori non indica la localizzazione delle persone o dei fenomeni. Le celle sono arrotondate a unità intere; le percentuali riportate sono più precise.':'Le 100 celle hanno la stessa superficie, circa 2,58 ettari ciascuna. La loro posizione corrisponde a quella reale nel quartiere. Dove i dati sono stimati o incompleti, consulta la fonte e la nota metodologica della tavola.';
+  more.append(summary,explanation); guide.append(head,intro,more);
+  header.append(guide);
+}
+renderReadingGuide();
+
 const covKey={'Distance_pharmacy_m':'Pharmacies','Distance_fountain_m':'Fountains','Distance_bus_m':'Bus_stops','Distance_metro_m':'Metro','Distance_green_m':'Green'}[variable];
 const geoFeatures=waffle?fc(D.waffle):cells;
 const cellById=new Map(cells.map(f=>[f.properties.Cell,f.properties]));

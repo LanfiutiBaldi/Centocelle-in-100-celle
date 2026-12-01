@@ -3,3 +3,17 @@
 .map-tools{flex-wrap:wrap;justify-content:flex-end}.map-tools span{margin-right:auto;flex:1;min-width:120px}.stat[role=button]{cursor:pointer}.stat[role=button]:focus-visible{outline:2px solid #345D48;outline-offset:3px}
 
 .embedded .nav,.embedded .plate>header>h1,.embedded .plate>header>h2,.embedded .eyebrow,.embedded .variants{display:none}.embedded .shell{max-width:none;padding:0 12px 12px}.embedded .plate{margin:0;border-top:0;padding:0}.embedded .plate-body{border-top:0;padding-top:6px}.embedded .map{height:clamp(340px,51vw,540px)}@media(max-width:620px){.embedded .map{height:clamp(320px,110vw,450px)}.embedded .shell{padding:0 4px 8px}}
+
+/* Reading guide, also visible inside the embedded atlas. */
+.reading-guide{margin:8px 0 14px;padding:10px 13px;border:1px solid var(--guide-line);border-left:3px solid var(--guide-line);border-radius:5px;background:#fffdf7;color:var(--ink);font-size:.84rem;line-height:1.45}
+.reading-statistical{--guide-line:#D6A34C;--guide-ink:#785621}
+.reading-geographic{--guide-line:#648E78;--guide-ink:#345D48}
+.reading-guide-head{display:flex;align-items:center;gap:8px;color:var(--guide-ink)}
+.reading-guide-head svg{width:20px;height:20px;flex-shrink:0}
+.reading-guide-head strong{font-size:.92rem}
+.reading-guide p{margin:5px 0 0}
+.reading-guide details{margin-top:5px}
+.reading-guide summary{color:var(--guide-ink);font-weight:600;display:list-item;cursor:pointer;width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:2px}
+.reading-guide summary:focus-visible{outline:2px solid #345D48;outline-offset:3px}
+.reading-guide details p{color:var(--muted);max-width:75ch}
+@media(max-width:620px){.reading-guide{padding:9px 10px;margin-bottom:10px}}
