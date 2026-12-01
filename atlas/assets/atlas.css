@@ -4,18 +4,33 @@
 
 .embedded .nav,.embedded .plate>header>h1,.embedded .plate>header>h2,.embedded .eyebrow,.embedded .variants{display:none}.embedded .shell{max-width:none;padding:0 12px 12px}.embedded .plate{margin:0;border-top:0;padding:0}.embedded .plate-body{border-top:0;padding-top:6px}.embedded .map{height:clamp(340px,51vw,540px)}@media(max-width:620px){.embedded .map{height:clamp(320px,110vw,450px)}.embedded .shell{padding:0 4px 8px}}
 
-/* Reading guide, also visible inside the embedded atlas. */
-.reading-guide{margin:8px 0 14px;padding:10px 13px;border:1px solid var(--guide-line);border-left:3px solid var(--guide-line);border-radius:5px;background:#fffdf7;color:var(--ink);font-size:.84rem;line-height:1.45}
+/* Compact reading guide, shared by all atlas plates (including embeds). */
+.reading-guide{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:4px 10px;width:fit-content;max-width:100%;margin:4px 0 7px auto;padding:5px 8px;border:1px solid #C6CEC3;border-left:2px solid var(--guide-line);border-radius:4px;background:transparent;color:var(--ink);font-size:.75rem;line-height:1.35}
 .reading-statistical{--guide-line:#D6A34C;--guide-ink:#785621}
 .reading-geographic{--guide-line:#648E78;--guide-ink:#345D48}
-.reading-guide-head{display:flex;align-items:center;gap:8px;color:var(--guide-ink)}
-.reading-guide-head svg{width:20px;height:20px;flex-shrink:0}
-.reading-guide-head strong{font-size:.92rem}
-.reading-guide p{margin:5px 0 0}
-.reading-guide details{margin-top:5px}
-.reading-guide summary{color:var(--guide-ink);font-weight:600;display:list-item;cursor:pointer;width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:2px}
+.reading-guide-head{display:flex;align-items:center;gap:5px;color:var(--guide-ink);min-width:0}
+.reading-guide-head svg{width:15px;height:15px;flex-shrink:0}
+.reading-guide-head strong{font-size:.8rem;line-height:1.3}
+.reading-guide > p{margin:0;min-width:0}
+.reading-guide details{margin:0;min-width:0}
+.reading-guide summary{color:var(--guide-ink);font-size:.74rem;line-height:1.35;font-weight:600;display:list-item;cursor:pointer;width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:2px;padding:4px 0}
 .reading-guide summary:focus-visible{outline:2px solid #345D48;outline-offset:3px}
-.reading-guide details p{color:var(--muted);max-width:75ch}
-@media(max-width:620px){.reading-guide{padding:9px 10px;margin-bottom:10px}}
-
-.reading-guide .remembered-cell{border-top:1px solid #c6cec3;margin:8px 0 0;padding-top:7px;color:#345d48;font-size:12px}.remembered-cell a{color:inherit;text-decoration:underline}
+.reading-guide details[open]{grid-column:1/-1;border-top:1px solid var(--line);padding-top:2px}
+.reading-guide:has(details[open]) > p:not(.remembered-cell){grid-column:2/-1}
+.reading-guide details p{color:var(--muted);max-width:85ch;margin:2px 0 4px;font-size:.78rem}
+.reading-guide .remembered-cell{grid-column:1/-1;justify-self:end;text-align:right;border-top:0;margin:0;padding:2px 0 0;color:#345d48;font-size:.74rem}
+.remembered-cell a{color:inherit;text-decoration:underline}
+@media(max-width:620px){
+ .reading-guide{width:100%;grid-template-columns:minmax(0,1fr) max-content;gap:2px 8px;padding:5px 7px;margin:4px 0 6px;font-size:.75rem}
+ .reading-guide-head{grid-column:1;grid-row:1}
+ .reading-guide-head strong{font-size:.8rem}
+ .reading-guide > p:not(.remembered-cell),.reading-guide:has(details[open]) > p:not(.remembered-cell){grid-column:1/-1;grid-row:2}
+ .reading-guide details{grid-column:2;grid-row:1}
+ .reading-guide summary{padding:7px 0}
+ .reading-guide details[open]{grid-column:1/-1;grid-row:3}
+ .reading-guide .remembered-cell{grid-column:1/-1;text-align:left;justify-self:start}
+}
+@media(max-width:330px){
+ .reading-guide{grid-template-columns:minmax(0,1fr)}
+ .reading-guide details,.reading-guide details[open]{grid-column:1;grid-row:3}
+}
