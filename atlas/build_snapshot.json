@@ -1,7 +1,7 @@
 {
-  "plates": 56,
+  "plates": 60,
   "waffles": 16,
-  "geographic": 39,
+  "geographic": 43,
   "cells": 100,
   "poi": 3444,
   "nearest_matched": {
@@ -30,7 +30,20 @@
   "browser_extended_test_complete": false,
   "r_execution_tested": false,
   "series": 1,
-  "release": "1.1",
+  "release": "1.2",
   "incident_records": 4840,
-  "incident_months": 104
+  "incident_months": 104,
+  "temperature_summers": [
+    2013,
+    2016,
+    2017,
+    2019,
+    2020,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "temperature_dates": 82,
+  "temperature_cell_date_records": 8200
 }
