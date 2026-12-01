@@ -83,6 +83,17 @@ if(mode==='candidate_points'){points(candidate,OCHRE,p=>pointDetail(p,[text('Ver
 $('unit').textContent='1 cella = 1% del territorio';}
 // Draw the authoritative outline last. Hover skips outlines, so cells and points stay interactive.
 outline(D.boundary?.geometry||fc(D.boundary)[0]?.geometry,INK,1.6);
+// Remembered cell: local-only preference, never applied to statistical waffles.
+if(!waffle){
+  let remembered=null;try{const v=Number(localStorage.getItem('centocelle100.savedCell'));if(Number.isInteger(v)&&v>=1&&v<=100)remembered=v}catch{}
+  const f=cells.find(f=>Number(f.properties.Cell)===remembered);
+  if(f){
+    outline(f.geometry,INK,5); outline(f.geometry,'#E5AF49',3);
+    const note=document.createElement('p');note.className='remembered-cell';note.innerHTML='<strong>La tua cella: '+remembered+'</strong> · Contorno dorato. <a href="../../index.html#trova-cella" target="_top">Cambia cella</a>';
+    document.querySelector('.reading-guide')?.append(note);
+  }
+}
+
 const allXY=geoFeatures.flatMap(f=>paths(f.geometry).flatMap(part=>part.map(project)));if(!allXY.length)throw Error('Geometrie mancanti');
 // Include perimeter points in the display (only those actually drawn).
 for(const t of traces){if(t.mode==='markers'&&t.visible!==false)for(let i=0;i<t.x.length;i++)if(finite(t.x[i])&&finite(t.y[i]))allXY.push([t.x[i],t.y[i]])}

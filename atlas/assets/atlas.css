@@ -17,3 +17,5 @@
 .reading-guide summary:focus-visible{outline:2px solid #345D48;outline-offset:3px}
 .reading-guide details p{color:var(--muted);max-width:75ch}
 @media(max-width:620px){.reading-guide{padding:9px 10px;margin-bottom:10px}}
+
+.reading-guide .remembered-cell{border-top:1px solid #c6cec3;margin:8px 0 0;padding-top:7px;color:#345d48;font-size:12px}.remembered-cell a{color:inherit;text-decoration:underline}
