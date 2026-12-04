@@ -56,7 +56,7 @@ function renderReadingGuide(){
   const more=document.createElement('details');
   const summary=document.createElement('summary'); summary.textContent='Come leggere questa tavola';
   const explanation=document.createElement('p');
-  explanation.textContent=id==='37'?'Come in un grafico a torta, ogni quadrato rappresenta circa un punto percentuale della composizione stimata. Le posizioni non sono geografiche e le quote si riferiscono alle audience pubblicitarie, non ai residenti.':waffle?'Come in un grafico a torta, i colori rappresentano le quote delle categorie sul totale di riferimento. La forma del quartiere è solo un supporto visivo: la disposizione dei colori non indica la localizzazione delle persone o dei fenomeni. Le celle sono arrotondate a unità intere; le percentuali riportate sono più precise.':'Le 100 celle hanno la stessa superficie, circa 2,58 ettari ciascuna. La loro posizione corrisponde a quella reale nel quartiere. Dove i dati sono stimati o incompleti, consulta la fonte e la nota metodologica della tavola.';
+  explanation.textContent=id==='37'?'Come in un grafico a torta, ogni cella statistica rappresenta circa un punto percentuale della composizione stimata. Le posizioni non sono geografiche e le quote si riferiscono alle audience pubblicitarie, non ai residenti.':waffle?'Come in un grafico a torta, i colori rappresentano le quote delle categorie sul totale di riferimento. La forma del quartiere è solo un supporto visivo: la disposizione dei colori non indica la localizzazione delle persone o dei fenomeni. Le celle sono arrotondate a unità intere; le percentuali riportate sono più precise.':'Le 100 celle hanno la stessa superficie, circa 2,58 ettari ciascuna. La loro posizione corrisponde a quella reale nel quartiere. Dove i dati sono stimati o incompleti, consulta la fonte e la nota metodologica della tavola.';
   more.append(summary,explanation); guide.append(head,intro,more);
   header.append(guide);
 }
@@ -90,7 +90,7 @@ if(mode==='dominant'){for(const [g,c] of Object.entries(botanical)){const count=
 if(mode==='candidate_points'){points(candidate,OCHRE,p=>pointDetail(p,[text('Verifica',p.Review_hint)]),8);points(confirmed,GREEN,p=>pointDetail({...p,Category:'Gioco di parole confermato'}),8);legend([['Confermate',GREEN],['Candidate da verificare',OCHRE]]);stat(n(confirmed.length),'Attività confermate');stat(n(candidate.length),'Candidati da verificare',OCHRE);stat(n(cells.filter(f=>f.properties.Cento_names>0).length),'Celle con attività confermate');$('status').hidden=false;$('status').textContent='Bozza: i candidati sono semplici corrispondenze nominali e non sono giochi di parole confermati.'}
 $('unit').textContent='1 cella = 1% del territorio';}
 // Draw the authoritative outline last. Hover skips outlines, so cells and points stay interactive.
-if(id!=='37')outline(mode==='tifo_relative'?D.boundary:D.boundary?.geometry||fc(D.boundary)[0]?.geometry,INK,1.6);
+outline((id==='37'||mode==='tifo_relative')?D.boundary:D.boundary?.geometry||fc(D.boundary)[0]?.geometry,INK,1.6);
 // Remembered cell: local-only preference, never applied to statistical waffles.
 if(!waffle){
   let remembered=null;try{const v=Number(localStorage.getItem('centocelle100.savedCell'));if(Number.isInteger(v)&&v>=1&&v<=100)remembered=v}catch{}
