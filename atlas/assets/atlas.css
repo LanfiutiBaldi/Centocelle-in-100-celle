@@ -34,3 +34,15 @@
  .reading-guide{grid-template-columns:minmax(0,1fr)}
  .reading-guide details,.reading-guide details[open]{grid-column:1;grid-row:3}
 }
+
+/* Distance scale controls: only created on geographic proximity plates. */
+.distance-controls{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap;margin:.6rem 0 .45rem;font-size:.82rem;color:var(--ink)}
+.distance-controls button{font:inherit;cursor:pointer;border:1px solid #b9c3b6;border-radius:20px;padding:.35rem .8rem;background:#fffdf7;color:#263D32}
+.distance-controls button[aria-pressed="true"]{background:#345D48;color:#fffdf7;border-color:#345D48;font-weight:600}
+.distance-controls button:focus-visible{outline:2px solid #345D48;outline-offset:3px}
+.distance-ramp{width:min(330px,100%);min-width:0;max-width:100%;padding:0 .7rem;box-sizing:border-box}
+.distance-ramp .ramp{width:100%;box-sizing:border-box;height:12px;margin:.3rem 0 .15rem}
+.distance-ticks{position:relative;height:1.35rem;font-size:.71rem;font-variant-numeric:tabular-nums}
+.distance-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.distance-ticks span:first-child{transform:none}.distance-ticks span:last-child{transform:translateX(-100%)}
+.distance-note{font-size:.72rem;color:#59665d}
