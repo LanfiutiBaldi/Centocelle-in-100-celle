@@ -1,7 +1,7 @@
 {
-  "plates": 60,
-  "waffles": 16,
-  "geographic": 43,
+  "plates": 66,
+  "waffles": 17,
+  "geographic": 48,
   "cells": 100,
   "poi": 3444,
   "nearest_matched": {
@@ -30,7 +30,7 @@
   "browser_extended_test_complete": false,
   "r_execution_tested": false,
   "series": 1,
-  "release": "1.2",
+  "release": "1.4",
   "incident_records": 4840,
   "incident_months": 104,
   "temperature_summers": [
@@ -45,5 +45,18 @@
     2026
   ],
   "temperature_dates": 82,
-  "temperature_cell_date_records": 8200
+  "temperature_cell_date_records": 8200,
+  "altimetria_resolution_m": 10,
+  "altimetria_pixels": 26197,
+  "altimetria_cells": 100,
+  "altimetria_source": "TINITALY 1.1 (INGV)",
+  "altimetria_plate_ids": [
+    "16.6",
+    "16.7",
+    "16.8",
+    "16.9"
+  ],
+  "altimetria_browser_tested": false,
+  "altimetria_data_and_static_links_tested": true,
+  "altimetria_subcell_plates": 1
 }
